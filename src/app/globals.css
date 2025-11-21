@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  /* Base - Warm Cream / Paper Texture vibe from Logo */
+  --background: #fffbf5; 
+  --foreground: #1a1a1a;
+
+  /* Surface - Slightly darker cream for cards */
+  --card: #ffffff;
+  --card-foreground: #1a1a1a;
+
+  /* Pop Colors extracted from Prism Logo */
+  --primary: #6366f1; /* Indigo/Violet from left face */
+  --primary-foreground: #ffffff;
+
+  --secondary: #f43f5e; /* Rose/Red from right face */
+  --secondary-foreground: #ffffff;
+  
+  --accent: #fbbf24; /* Amber/Yellow */
+  --accent-foreground: #1a1a1a;
+  
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  /* Brutalist Borders */
+  --border: #1a1a1a; 
+  --input: #1a1a1a;
+  --ring: #1a1a1a;
+
+  --radius: 0.75rem;
+  
+  /* Shadows for that "Pop" feel */
+  --shadow-hard: 4px 4px 0px 0px #1a1a1a;
+}
+
+/* Dark Mode */
+.dark {
+  --background: #0f0f11; 
+  --foreground: #fffbf5;
+
+  --card: #18181b;
+  --card-foreground: #fffbf5;
+
+  --primary: #818cf8; 
+  --primary-foreground: #000000;
+
+  --secondary: #fb7185;
+  --secondary-foreground: #000000;
+
+  --accent: #fbbf24;
+  --accent-foreground: #000000;
+
+  --muted: #27272a;
+  --muted-foreground: #9ca3af;
+
+  --border: #fffbf5;
+  --input: #fffbf5;
+  --ring: #fffbf5;
+  
+  --shadow-hard: 4px 4px 0px 0px #fffbf5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  
+  --shadow-retro: var(--shadow-hard);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Ensure proper mobile viewport handling */
+@media (max-width: 640px) {
+  html {
+    font-size: 16px; /* Prevent iOS text zoom */
+  }
+}
+
+/* Utility classes for the new design */
+.border-hard {
+  border: 2px solid var(--border);
+}
+
+.shadow-retro {
+  box-shadow: var(--shadow-hard);
+}
+
+.hover-lift {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+.hover-lift:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--border);
+}
+.hover-lift:active {
+  transform: translate(0, 0);
+  box-shadow: 0px 0px 0px 0px var(--border);
+}
+
+/* Gradient Text for Headlines */
+.text-prism {
+  background: linear-gradient(to right, #6366f1, #f43f5e, #fbbf24);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
